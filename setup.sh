@@ -11,8 +11,6 @@ CAMUNDA_INSTALL_DIR="$HOME/.local/share/CamundaModeler"
 DESKTOP_URL="https://raw.githubusercontent.com/Diogo1457/Camunda-Modeler-GNOME-Integration/refs/heads/main/camunda.desktop"
 DESKTOP_FILE="$HOME/.local/share/applications/camunda.desktop"
 
-USER_NAME="$(whoami)"
-
 ### ===============================
 ###   DOWNLOAD CAMUNDA MODELER
 ### ===============================
@@ -43,7 +41,7 @@ wget -O "$DESKTOP_FILE" "$DESKTOP_URL"
 ### ===============================
 
 echo "[INFO] Replacing \$USER with actual username..."
-sed -i "s|\$USER|$USER_NAME|g" "$DESKTOP_FILE"
+sed -i "s|<USERNAME>|$USER|g" "$DESKTOP_FILE"
 
 ### ===============================
 ###   FIX PERMISSIONS
